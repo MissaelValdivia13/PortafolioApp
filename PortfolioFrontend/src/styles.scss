@@ -1,0 +1,211 @@
+:root,
+[data-theme='dark'] {
+  --bg-page: #060912;
+  --bg-surface: rgba(13, 20, 39, 0.76);
+  --bg-surface-hover: rgba(21, 32, 60, 0.94);
+  --bg-nav: rgba(6, 9, 18, 0.78);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-glow: rgba(56, 189, 248, 0.58);
+  --glow-1: rgba(56, 189, 248, 0.2);
+  --glow-2: rgba(168, 85, 247, 0.16);
+  --glow-3: rgba(52, 211, 153, 0.12);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #38bdf8;
+  --accent-2: #a855f7;
+  --accent-3: #34d399;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-text-on-btn: #041b2b;
+  --tag-bg: rgba(30, 41, 59, 0.86);
+  --tag-text: #e2e8f0;
+  --error-bg: rgba(127, 29, 29, 0.28);
+  --error-border: rgba(248, 113, 113, 0.45);
+  --error-text: #fca5a5;
+}
+
+[data-theme='light'] {
+  --bg-page: #f2f6fc;
+  --bg-surface: rgba(255, 255, 255, 0.86);
+  --bg-surface-hover: #ffffff;
+  --bg-nav: rgba(242, 246, 252, 0.84);
+  --border-subtle: rgba(15, 23, 42, 0.11);
+  --border-glow: rgba(2, 132, 199, 0.45);
+  --glow-1: rgba(2, 132, 199, 0.14);
+  --glow-2: rgba(124, 58, 237, 0.11);
+  --glow-3: rgba(5, 150, 105, 0.09);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #0284c7;
+  --accent-2: #7c3aed;
+  --accent-3: #059669;
+  --accent-soft: rgba(2, 132, 199, 0.11);
+  --accent-text-on-btn: #ffffff;
+  --tag-bg: #f1f5f9;
+  --tag-text: #1e293b;
+  --error-bg: rgba(254, 226, 226, 0.88);
+  --error-border: rgba(220, 38, 38, 0.35);
+  --error-text: #991b1b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Transición suave para cualquier cambio de tema o estado en elementos */
+header,
+footer,
+section,
+article,
+aside,
+nav,
+button,
+a,
+input,
+span,
+div {
+  transition-property: background-color, border-color, color, box-shadow, transform, opacity;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes routeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(56, 189, 248, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+  }
+}
+
+@keyframes blinkCaret {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(360%);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
+  }
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  animation: routeFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
