@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'https://localhost:7142/api'
+  apiUrl: 'https://missaeldev-cqh0ebc8hgb7htbs.westus3-01.azurewebsites.net/api'
 };
